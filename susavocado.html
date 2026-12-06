@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SusAvocado - Skunk Prizes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style type="text/tailwindcss">
+        @theme {
+            --font-righteous: "Righteous", sans-serif;
+            --font-sans: "Inter", sans-serif;
+            --font-mono: "JetBrains Mono", monospace;
+            --color-neon-green: #39FF14;
+            --color-card-bg: #111111;
+        }
+
+        body {
+            background-color: #050505;
+            color: white;
+            font-family: theme('fontFamily.sans');
+        }
+
+        .glass-panel {
+            background: rgba(20, 20, 20, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .bg-stripes {
+            background-image: linear-gradient(45deg, #0a0a0a 25%, transparent 25%, transparent 50%, #0a0a0a 50%, #0a0a0a 75%, transparent 75%, transparent);
+            background-size: 4px 4px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { motion, AnimatePresence } = FramerMotion;
+
+        // Lucide Icon Component Wrapper
+        const Icon = ({ name, className, size = 24 }) => {
+            useEffect(() => {
+                lucide.createIcons();
+            }, [name]);
+            return <i data-lucide={name} className={className} style={{ width: size, height: size }}></i>;
+        };
+
+        const App = () => {
+            const winners = [
+                {
+                    month: "March 2026",
+                    winner: "TBD",
+                    cardName: "Join SusAvocado on WhatNot on April 5 at 7:05pm EST to see the winner drawn.",
+                    imageUrl: ""
+                },
+                {
+                    month: "February 2026",
+                    winner: "Thomau5",
+                    cardName: "Charles LeClerc 2024 Sapphire /25 PSA 9",
+                    imageUrl: "https://susavocado.com/02_CharlesPSA9.png"
+                }
+            ];
+
+            return (
+                <div className="min-h-screen pb-20">
+                    {/* Header */}
+                    <header className="pt-8 pb-4 px-6 flex flex-col items-center">
+                        <motion.div 
+                            initial={{ scale: 0.8, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            className="mb-6"
+                        >
+                            <img 
+                                src="https://susavocado.com/SusAvocado_Logo_2.png" 
+                                alt="SusAvocado Logo" 
+                                className="h-24 sm:h-32 object-contain"
+                            />
+                        </motion.div>
+
+                        <div className="flex gap-4 mb-8">
+                            <a href="https://www.whatnot.com/user/susavocado" target="_blank" className="bg-[#FF3B30] hover:bg-[#E0352B] text-white px-4 py-2 rounded-full flex items-center gap-2 transition-all hover:scale-105 font-bold text-sm">
+                                <Icon name="external-link" size={16} />
+                                WHATNOT
+                            </a>
+                            <a href="https://www.instagram.com/susavocado" target="_blank" className="bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white px-4 py-2 rounded-full flex items-center gap-2 transition-all hover:scale-105 font-bold text-sm">
+                                <Icon name="instagram" size={16} />
+                                INSTAGRAM
+                            </a>
+                        </div>
+                    </header>
+
+                    <main className="max-w-4xl mx-auto px-6">
+                        {/* Prize Section */}
+                        <motion.section 
+                            initial={{ y: 20, opacity: 0 }}
+                            animate={{ y: 0, opacity: 1 }}
+                            className="bg-card-bg border-2 border-[#333] rounded-3xl p-8 bg-stripes flex flex-col shadow-2xl mb-12"
+                        >
+                            <h2 className="text-3xl text-white text-center mb-6 font-righteous">April Skunk Prizes</h2>
+
+                            <div className="text-center mb-6">
+                                <div className="inline-block bg-green-900/30 text-green-400 text-lg px-4 py-2 rounded mb-4">
+                                    TOP 2 SKUNKS WIN
+                                </div>
+                            </div>
+
+                            <div className="flex flex-wrap justify-center gap-12 mb-8">
+                                {/* Card 1 */}
+                                <motion.div 
+                                    initial={{ rotateY: 180, scale: 0.8, opacity: 0 }}
+                                    animate={{ rotateY: 0, scale: 1, opacity: 1 }}
+                                    transition={{ duration: 1, type: 'spring' }}
+                                    className="flex flex-col items-center w-48 sm:w-56"
+                                >
+                                    <div className="rounded-lg overflow-hidden w-full h-[300px] sm:h-[350px] shadow-2xl animate-float">
+                                        <img 
+                                            src="https://susavocado.com/04_BartSimpsonSlab.png" 
+                                            alt="Bart Simpson Card" 
+                                            className="w-full h-full object-cover"
+                                        />
+                                    </div>
+                                    <div className="mt-4 w-full glass-panel border border-green-500/30 rounded-lg p-3 text-center shadow-lg">
+                                        <div className="text-neon-green font-bold text-sm mb-1 font-righteous">BART SIMPSON</div>
+                                        <div className="text-gray-400 text-xs font-mono border-t border-green-900/50 pt-1">
+                                            2000 INKWORKS <br /> THE SIMPSONS #66 <br /> KISS MY... SGC 9.5
+                                        </div>
+                                    </div>
+                                </motion.div>
+
+                                {/* Card 2 */}
+                                <motion.div 
+                                    initial={{ rotateY: 180, scale: 0.8, opacity: 0 }}
+                                    animate={{ rotateY: 0, scale: 1, opacity: 1 }}
+                                    transition={{ duration: 1, type: 'spring', delay: 0.2 }}
+                                    className="flex flex-col items-center w-48 sm:w-56"
+                                >
+                                    <div className="rounded-lg overflow-hidden w-full h-[300px] sm:h-[350px] shadow-2xl animate-float [animation-delay:0.5s]">
+                                        <img 
+                                            src="https://susavocado.com/04_LivMorganAuto.png" 
+                                            alt="Liv Morgan Auto Card" 
+                                            className="w-full h-full object-cover"
+                                        />
+                                    </div>
+                                    <div className="mt-4 w-full glass-panel border border-green-500/30 rounded-lg p-3 text-center shadow-lg">
+                                        <div className="text-neon-green font-bold text-sm mb-1 font-righteous">LIV MORGAN</div>
+                                        <div className="text-gray-400 text-xs font-mono border-t border-green-900/50 pt-1">
+                                            2017 TOPPS WWE <br /> NXT ON-CARD AUTO
+                                        </div>
+                                    </div>
+                                </motion.div>
+                            </div>
+                            
+                            <p className="text-sm text-gray-500 text-center">
+                                * Prizes are awarded to the top 2 skunks of the month.
+                            </p>
+                        </motion.section>
+
+                        {/* Winners Section */}
+                        <section>
+                            <h3 className="text-xl text-white mb-6 flex items-center gap-2 font-righteous">
+                                <Icon name="trophy" className="text-neon-green" size={20} />
+                                PREVIOUS WINNERS
+                            </h3>
+
+                            <div className="grid gap-4">
+                                {winners.map((winner, idx) => (
+                                    <motion.div 
+                                        key={idx}
+                                        initial={{ x: -20, opacity: 0 }}
+                                        animate={{ x: 0, opacity: 1 }}
+                                        transition={{ delay: idx * 0.1 }}
+                                        className="glass-panel border border-[#333] rounded-2xl p-4 flex items-center gap-5 hover:border-neon-green/30 transition-colors group"
+                                    >
+                                        <div className="w-16 h-20 rounded-lg overflow-hidden flex-shrink-0 border border-green-900/30 group-hover:border-neon-green/50 transition-colors flex items-center justify-center bg-gray-900/50">
+                                            {winner.imageUrl ? (
+                                                <img 
+                                                    src={winner.imageUrl} 
+                                                    alt={winner.cardName} 
+                                                    className="w-full h-full object-cover"
+                                                />
+                                            ) : (
+                                                <span className="text-gray-700 text-3xl font-bold font-mono">?</span>
+                                            )}
+                                        </div>
+                                        <div className="flex-grow min-w-0">
+                                            <div className="flex items-center justify-between mb-1">
+                                                <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">{winner.month}</span>
+                                                <span className="text-neon-green font-righteous text-sm">{winner.winner}</span>
+                                            </div>
+                                            <h4 className="text-white font-medium truncate">{winner.cardName}</h4>
+                                        </div>
+                                    </motion.div>
+                                ))}
+                            </div>
+                        </section>
+                    </main>
+
+                    <footer className="mt-20 text-center text-gray-600 text-xs px-6">
+                        <p>© 2026 SusAvocado. All rights reserved.</p>
+                        <p className="mt-2">Not affiliated with F1, Disney, or WWE.</p>
+                    </footer>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
