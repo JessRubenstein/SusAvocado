@@ -394,9 +394,9 @@ export default function App() {
                 },
                 {
                   month: "November 2026",
-                  winner: "TBD",
-                  cardName: "Join SusAvocado on Whatnot December 7 at 9:30pm EST to see the winner!",
-                  imageUrl: ""
+                  winner: "MaddoxBreaks",
+                  cardName: "Lando Norris 2025 Topps Chrome Helmet Collection 75th Anniv Refractor 40/75 TAG 9",
+                  imageUrl: "https://susavocado.com/12_Lando_Tag9Sml.png"
                 },
                 {
                   month: "October 2026",
