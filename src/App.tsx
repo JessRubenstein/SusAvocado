@@ -213,7 +213,7 @@ export default function App() {
             animate={{ y: 0, opacity: 1 }}
             className="bg-card-bg border-2 border-[#333] rounded-3xl p-8 bg-stripes flex flex-col h-full mt-4 shadow-2xl"
           >
-            <h2 className="text-3xl text-white text-center mb-6 font-righteous">November Skunk Prizes</h2>
+            <h2 className="text-3xl text-white text-center mb-6 font-righteous">December Skunk Prizes and 2026 Skunk Finale 🎉</h2>
 
             <div className="text-center mb-6">
               <div className="inline-block bg-green-900/30 text-green-400 text-lg px-4 py-2 rounded mb-4">
@@ -382,6 +382,12 @@ export default function App() {
 
             <div className="space-y-4 w-full">
               {[
+                {
+                  month: "December 2026",
+                  winner: "TBD",
+                  cardName: "Join SusAvocado on Whatnot December 7 at 9:30pm EST to see the winner!",
+                  imageUrl: ""
+                },
                 {
                   month: "November 2026",
                   winner: "TBD",
