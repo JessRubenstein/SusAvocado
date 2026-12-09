@@ -213,7 +213,7 @@ export default function App() {
             animate={{ y: 0, opacity: 1 }}
             className="bg-card-bg border-2 border-[#333] rounded-3xl p-8 bg-stripes flex flex-col h-full mt-4 shadow-2xl"
           >
-            <h2 className="text-3xl text-white text-center text-balance mb-3 font-righteous">December Skunk Prizes and 2026 Skunk Finale 🎉</h2>
+            <h2 className="text-3xl text-white text-center text-balance mb-3 font-righteous">2026 Skunk Show Finale 🎉</h2>
 
             <p className="text-gray-300 text-center text-base leading-relaxed max-w-md mx-auto mb-6">
               2026 Skunk Finale Show is on <span className="text-neon-green font-semibold whitespace-nowrap">January 6 at 9:30pm EST</span>. Don't worry, skunk tickets are back in 2027 as quarterly shows with <span className="text-white font-bold">BIGGER</span> prizes! Stay tuned.
