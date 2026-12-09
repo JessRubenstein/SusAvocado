@@ -216,7 +216,7 @@ export default function App() {
             <h2 className="text-3xl text-white text-center text-balance mb-3 font-righteous">2026 Skunk Show Finale 🎉</h2>
 
             <p className="text-gray-300 text-center text-base text-pretty leading-relaxed max-w-md mx-auto mb-6">
-              2026 Skunk Finale Show is on <span className="text-neon-green font-semibold whitespace-nowrap">January 6 at 9:30pm EST</span>. All tickets entered in 2026 are automatically entered into the final show prize pool. Don't worry, skunk tickets are back in 2027 as quarterly shows with <span className="text-white font-bold">BIGGER</span> prizes! Stay tuned.
+              2026 Skunk Show Finale is on <span className="text-neon-green font-semibold whitespace-nowrap">January 6 at 9:30pm EST</span>. All tickets entered in 2026 are automatically entered into the final show prize pool. Don't worry, skunk tickets are back in 2027 as quarterly shows with <span className="text-white font-bold">BIGGER</span> prizes! Stay tuned.
             </p>
 
             <div className="text-center mb-6">
