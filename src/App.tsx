@@ -389,7 +389,7 @@ export default function App() {
                 {
                   month: "December 2026",
                   winner: "TBD",
-                  cardName: "Join SusAvocado on Whatnot December 7 at 9:30pm EST to see the winner!",
+                  cardName: "Join SusAvocado on Whatnot January 6 at 9:30pm EST to see the winner!",
                   imageUrl: ""
                 },
                 {
