@@ -22,6 +22,16 @@ function cn(...inputs: ClassValue[]) {
 
 const GOOGLE_SCRIPT_URL = import.meta.env.VITE_GOOGLE_SCRIPT_URL || '';
 
+// Prize showcase layout.
+// 'image' shows one promo graphic (PRIZE_IMAGE).
+// 'cards' shows the two side-by-side card slabs with spec panels below them.
+const PRIZE_LAYOUT: 'image' | 'cards' = 'image';
+
+const PRIZE_IMAGE = {
+  src: './prizes/2026-finale-prizes.jpg',
+  alt: 'Prizes: Glu3trap Kimi Antonelli Color Blast card, 1:5 scale helmets, and a Zion case',
+};
+
 interface ValidationResult {
   valid: boolean;
   message?: string;
@@ -221,9 +231,26 @@ export default function App() {
 
             <div className="text-center mb-6">
               <div className="inline-block bg-green-900/30 text-green-400 text-lg px-4 py-2 rounded mb-4">
-                Winner will choose between...
+                {PRIZE_LAYOUT === 'cards' ? 'Winner will choose between...' : 'Multiple winners with prizes such as...'}
               </div>
-              
+
+              {PRIZE_LAYOUT === 'image' ? (
+                <motion.div
+                  initial={{ scale: 0.92, opacity: 0 }}
+                  whileInView={{ scale: 1, opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.8, type: 'spring' }}
+                  className="mx-auto mb-6 w-full max-w-md rounded-2xl overflow-hidden border border-green-500/30 shadow-2xl"
+                >
+                  <img
+                    src={PRIZE_IMAGE.src}
+                    alt={PRIZE_IMAGE.alt}
+                    width={1080}
+                    height={1080}
+                    className="block w-full h-auto"
+                  />
+                </motion.div>
+              ) : (
               <div className="flex flex-col sm:flex-row justify-center items-center sm:items-start gap-6 mb-6">
                 {/* Card 1 */}
                 <motion.div 
@@ -273,7 +300,8 @@ export default function App() {
                   </div>
                 </motion.div>
               </div>
-              
+              )}
+
               <p className="text-sm text-gray-500">
                 Enter your unique code below to redeem. Codes may only be used once. Codes are valid through 2026, so if this month doesn't have what you're looking for, hang on to your code and check back next month for a new set of cards. Winner will choose their card via email after notification.
               </p>
