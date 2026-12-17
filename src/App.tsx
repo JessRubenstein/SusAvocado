@@ -415,7 +415,7 @@ export default function App() {
             <div className="space-y-4 w-full">
               {[
                 {
-                  month: "December 2026",
+                  month: "2026 Skunk Show Finale",
                   winner: "TBD",
                   cardName: "Join SusAvocado on Whatnot January 6 at 9:30pm EST to see the winner!",
                   imageUrl: ""
