@@ -28,7 +28,7 @@ const GOOGLE_SCRIPT_URL = import.meta.env.VITE_GOOGLE_SCRIPT_URL || '';
 const PRIZE_LAYOUT: 'image' | 'cards' = 'image';
 
 const PRIZE_IMAGE = {
-  src: './prizes/2026-finale-prizes.jpg',
+  src: 'https://susavocado.com/2026FinalePrizes2.png',
   alt: 'Prizes: Glu3trap Kimi Antonelli Color Blast card, 1:5 scale helmets, and a Zion case',
 };
 
@@ -245,9 +245,10 @@ export default function App() {
                   <img
                     src={PRIZE_IMAGE.src}
                     alt={PRIZE_IMAGE.alt}
-                    width={1080}
-                    height={1080}
+                    width={900}
+                    height={900}
                     className="block w-full h-auto"
+                    referrerPolicy="no-referrer"
                   />
                 </motion.div>
               ) : (
